@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tuntunan Sholat Lengkap & Dzikir - Panduan Ibadah Digital</title>
+  <meta name="description" content="Aplikasi panduan sholat lengkap sesuai sunnah dan tuntunan Aswaja/NU. Dilengkapi tata cara wudu, rukun sholat, doa sholat sunnah, jamak qashar, dzikir setelah sholat, tasbih digital, dan jadwal sholat.">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Style CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- App Container -->
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation (Desktop) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i data-lucide="moon" class="logo-icon"></i>
+          <span>Tuntunan Sholat</span>
+        </div>
+        <p class="tagline">Panduan Ibadah Lengkap</p>
+      </div>
+      <nav class="nav-menu">
+        <a href="#jadwal" class="nav-link active" data-tab="jadwal">
+          <i data-lucide="clock"></i>
+          <span>Jadwal Sholat</span>
+        </a>
+        <a href="#wudu" class="nav-link" data-tab="wudu">
+          <i data-lucide="droplet"></i>
+          <span>Bersuci & Wudu</span>
+        </a>
+        <a href="#sholat" class="nav-link" data-tab="sholat">
+          <i data-lucide="book-open"></i>
+          <span>Sholat Fardhu</span>
+        </a>
+        <a href="#sunnah" class="nav-link" data-tab="sunnah">
+          <i data-lucide="sparkles"></i>
+          <span>Sholat Sunnah</span>
+        </a>
+        <a href="#jamak" class="nav-link" data-tab="jamak">
+          <i data-lucide="map-pin"></i>
+          <span>Jamak & Qoshor</span>
+        </a>
+        <a href="#dzikir" class="nav-link" data-tab="dzikir">
+          <i data-lucide="activity"></i>
+          <span>Dzikir & Doa</span>
+        </a>
+        <a href="#tasbih" class="nav-link" data-tab="tasbih">
+          <i data-lucide="fingerprint"></i>
+          <span>Tasbih Digital</span>
+        </a>
+      </nav>
+      <div class="sidebar-footer">
+        <p>&copy; 2026 Tuntunan Sholat</p>
+        <span class="ref-tag">Referensi: Kemenag & NU</span>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top Bar (Header) -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="menu-toggle" class="icon-btn mobile-only" aria-label="Buka Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 id="page-title">Jadwal Sholat</h1>
+        </div>
+        <div class="topbar-right">
+          <!-- Hijri Date & Quick Stats -->
+          <div class="date-badge">
+            <i data-lucide="calendar"></i>
+            <span id="date-display">Minggu, 5 Juli 2026</span>
+          </div>
+          <!-- Theme Toggle (Bonus Premium Touch) -->
+          <button id="theme-toggle" class="icon-btn" aria-label="Ganti Tema">
+            <i data-lucide="sun" id="theme-icon"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Sections -->
+      <div class="content-wrapper">
+        
+        <!-- SECTION: JADWAL SHOLAT -->
+        <section id="sect-jadwal" class="tab-content active">
+          <!-- Hero Card for Next Prayer -->
+          <div class="hero-card">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content">
+              <span class="sub">Sholat berikutnya</span>
+              <h2 id="next-prayer-name">Dzuhur</h2>
+              <div class="countdown-wrapper">
+                <span class="countdown-time" id="next-prayer-countdown">--:--:--</span>
+                <span class="countdown-label">menuju waktu sholat</span>
+              </div>
+              <p class="location-text">
+                <i data-lucide="map-pin"></i>
+                <span id="current-location">Jakarta, Indonesia</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Location Selector -->
+          <div class="glass-card location-selector-card">
+            <div class="card-header">
+              <i data-lucide="compass" class="accent-color"></i>
+              <h3>Pengaturan Lokasi</h3>
+            </div>
+            <div class="location-controls">
+              <div class="select-wrapper">
+                <select id="city-select" aria-label="Pilih Kota">
+                  <option value="jakarta">DKI Jakarta</option>
+                  <option value="bandung">Bandung</option>
+                  <option value="surabaya">Surabaya</option>
+                  <option value="medan">Medan</option>
+                  <option value="makassar">Makassar</option>
+                  <option value="yogyakarta">Yogyakarta</option>
+                  <option value="semarang">Semarang</option>
+                  <option value="surakarta">Surakarta</option>
+                  <option value="malang">Malang</option>
+                  <option value="denpasar">Denpasar</option>
+                  <option value="aceh">Banda Aceh</option>
+                  <option value="padang">Padang</option>
+                  <option value="palembang">Palembang</option>
+                  <option value="banjarmasin">Banjarmasin</option>
+                  <option value="samarinda">Samarinda</option>
+                  <option value="manado">Manado</option>
+                  <option value="ambon">Ambon</option>
+                  <option value="jayapura">Jayapura</option>
+                </select>
+              </div>
+              <button id="gps-btn" class="primary-btn flex-btn">
+                <i data-lucide="navigation"></i>
+                <span>Gunakan GPS</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Prayer Times Grid -->
+          <div class="prayer-grid">
+            <div class="prayer-time-card" id="card-subuh">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Subuh</span>
+              <span class="prayer-time-val" id="time-subuh">04:45</span>
+              <span class="prayer-icon">🌅</span>
+            </div>
+            <div class="prayer-time-card" id="card-syuruk">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Terbit</span>
+              <span class="prayer-time-val" id="time-syuruk">06:02</span>
+              <span class="prayer-icon">☀️</span>
+            </div>
+            <div class="prayer-time-card" id="card-dzuhur">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Dzuhur</span>
+              <span class="prayer-time-val" id="time-dzuhur">12:00</span>
+              <span class="prayer-icon">☀️</span>
+            </div>
+            <div class="prayer-time-card" id="card-ashar">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Ashar</span>
+              <span class="prayer-time-val" id="time-ashar">15:20</span>
+              <span class="prayer-icon">⛅</span>
+            </div>
+            <div class="prayer-time-card" id="card-maghrib">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Maghrib</span>
+              <span class="prayer-time-val" id="time-maghrib">17:55</span>
+              <span class="prayer-icon">🌇</span>
+            </div>
+            <div class="prayer-time-card" id="card-isya">
+              <div class="card-glow"></div>
+              <span class="prayer-name">Isya'</span>
+              <span class="prayer-time-val" id="time-isya">19:08</span>
+              <span class="prayer-icon">🌃</span>
+            </div>
+          </div>
+
+          <!-- Search Widget -->
+          <div class="glass-card search-card">
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="global-search" placeholder="Cari niat sholat, doa, dzikir, atau topik wudu...">
+            </div>
+            <div id="search-results" class="search-results-container hidden"></div>
+          </div>
+        </section>
+
+        <!-- SECTION: BERSUCI & WUDU -->
+        <section id="sect-wudu" class="tab-content">
+          <div class="tab-sub-nav">
+            <button class="sub-nav-btn active" data-subtab="wudu-syarat">Syarat & Batal</button>
+            <button class="sub-nav-btn" data-subtab="wudu-tata-cara">Tata Cara Wudu</button>
+          </div>
+
+          <!-- Subtab: Syarat & Batal -->
+          <div id="wudu-syarat" class="subtab-content active">
+            <div class="info-grid">
+              <div class="glass-card">
+                <div class="card-header highlight-green">
+                  <i data-lucide="check-circle"></i>
+                  <h3>Syarat Sah Wudu</h3>
+                </div>
+                <ul class="check-list" id="wudu-syarat-list">
+                  <!-- JS Dynamic -->
+                </ul>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header highlight-gold">
+                  <i data-lucide="help-circle"></i>
+                  <h3>Rukun Wudu (Fardhu)</h3>
+                </div>
+                <div class="accordion" id="wudu-rukun-accordion">
+                  <!-- JS Dynamic -->
+                </div>
+              </div>
+
+              <div class="glass-card full-width-card">
+                <div class="card-header highlight-red">
+                  <i data-lucide="alert-triangle"></i>
+                  <h3>Hal-hal yang Membatalkan Wudu</h3>
+                </div>
+                <ul class="bullet-list" id="wudu-batal-list">
+                  <!-- JS Dynamic -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: Tata Cara -->
+          <div id="wudu-tata-cara" class="subtab-content">
+            <div class="tata-cara-steps" id="wudu-tata-cara-container">
+              <!-- JS Dynamic steps -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SHOLAT FARDHU -->
+        <section id="sect-sholat" class="tab-content">
+          <div class="tab-sub-nav">
+            <button class="sub-nav-btn active" data-subtab="sholat-ketentuan">Ketentuan</button>
+            <button class="sub-nav-btn" data-subtab="sholat-rukun">13 Rukun Sholat</button>
+            <button class="sub-nav-btn" data-subtab="sholat-bacaan">Niat & Bacaan</button>
+          </div>
+
+          <!-- Subtab: Ketentuan -->
+          <div id="sholat-ketentuan" class="subtab-content active">
+            <div class="info-grid">
+              <div class="glass-card">
+                <div class="card-header highlight-green">
+                  <i data-lucide="shield-check"></i>
+                  <h3>Syarat Wajib Sholat</h3>
+                </div>
+                <ul class="check-list" id="sholat-syarat-wajib-list">
+                  <!-- JS Dynamic -->
+                </ul>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-header highlight-green">
+                  <i data-lucide="badge-check"></i>
+                  <h3>Syarat Sah Sholat</h3>
+                </div>
+                <ul class="check-list" id="sholat-syarat-sah-list">
+                  <!-- JS Dynamic -->
+                </ul>
+              </div>
+
+              <div class="glass-card full-width-card">
+                <div class="card-header highlight-red">
+                  <i data-lucide="x-circle"></i>
+                  <h3>Hal-hal yang Membatalkan Sholat</h3>
+                </div>
+                <ul class="bullet-list" id="sholat-batal-list">
+                  <!-- JS Dynamic -->
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Subtab: 13 Rukun -->
+          <div id="sholat-rukun" class="subtab-content">
+            <div class="rukun-timeline" id="sholat-rukun-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+
+          <!-- Subtab: Niat & Bacaan -->
+          <div id="sholat-bacaan" class="subtab-content">
+            <div class="niat-selection">
+              <h4>Pilih Niat Sholat Fardhu:</h4>
+              <div class="badge-row" id="niat-fardhu-badges">
+                <!-- JS Dynamic -->
+              </div>
+              <div class="niat-display-card glass-card hidden" id="fardhu-niat-card">
+                <div class="niat-header">
+                  <h3 id="fardhu-niat-title">Niat Sholat</h3>
+                  <div class="niat-role-toggle">
+                    <button class="role-btn active" data-role="sendiri">Sendiri</button>
+                    <button class="role-btn" data-role="makmum">Makmum</button>
+                    <button class="role-btn" data-role="imam">Imam</button>
+                  </div>
+                </div>
+                <div class="niat-body">
+                  <p class="arabic-text" id="fardhu-niat-arab"></p>
+                  <p class="latin-text" id="fardhu-niat-latin"></p>
+                  <p class="translation-text" id="fardhu-niat-arti"></p>
+                </div>
+                <!-- Qunut Section for Subuh -->
+                <div id="qunut-section" class="qunut-box hidden">
+                  <div class="divider"></div>
+                  <h4 class="qunut-title">Doa Qunut (Sunnah Ab'adh Subuh)</h4>
+                  <p class="arabic-text" id="qunut-arab"></p>
+                  <p class="latin-text" id="qunut-latin"></p>
+                  <p class="translation-text" id="qunut-arti"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <h3 class="section-subtitle">Bacaan & Gerakan Sholat (Urutan Rakaat)</h3>
+            <div class="bacaan-list" id="sholat-bacaan-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: SHOLAT SUNNAH -->
+        <section id="sect-sunnah" class="tab-content">
+          <div class="sunnah-intro glass-card">
+            <h3>Kumpulan Sholat Sunnah</h3>
+            <p>Sholat sunnah adalah ibadah tambahan yang sangat dianjurkan (tathawwu') untuk menambal kekurangan sholat fardhu dan meningkatkan kedekatan kepada Allah SWT.</p>
+          </div>
+          
+          <div class="sunnah-accordion" id="sunnah-accordion-container">
+            <!-- JS Dynamic sholat sunnah -->
+          </div>
+        </section>
+
+        <!-- SECTION: JAMAK & QOSHOR -->
+        <section id="sect-jamak" class="tab-content">
+          <div class="glass-card jamak-intro">
+            <div class="card-header highlight-gold">
+              <i data-lucide="info"></i>
+              <h3>Kemudahan bagi Musafir (Rukhsah)</h3>
+            </div>
+            <p id="jamak-penjelasan-text"></p>
+          </div>
+
+          <div class="info-grid">
+            <div class="glass-card">
+              <div class="card-header highlight-green">
+                <i data-lucide="route"></i>
+                <h3>Syarat Perjalanan (Safar)</h3>
+              </div>
+              <ul class="check-list" id="jamak-syarat-safar-list">
+                <!-- JS Dynamic -->
+              </ul>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-header highlight-gold">
+                <i data-lucide="help-circle"></i>
+                <h3>Aturan Jamak Taqdim & Ta'khir</h3>
+              </div>
+              <div class="accordion" id="jamak-tipe-accordion">
+                <!-- JS Dynamic -->
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <h3>Kumpulan Niat Jamak & Qoshor</h3>
+          <div class="tab-sub-nav secondary-tabs">
+            <button class="sub-nav-btn active" data-subtab="jq-jamak">Hanya Jamak</button>
+            <button class="sub-nav-btn" data-subtab="jq-qoshor">Hanya Qoshor</button>
+            <button class="sub-nav-btn" data-subtab="jq-gabung">Jamak & Qoshor</button>
+          </div>
+
+          <div id="jq-jamak" class="subtab-content active">
+            <div class="niat-grid" id="jamak-niat-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+
+          <div id="jq-qoshor" class="subtab-content">
+            <div class="niat-grid" id="qoshor-niat-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+
+          <div id="jq-gabung" class="subtab-content">
+            <div class="niat-grid" id="gabung-niat-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: DZIKIR & DOA -->
+        <section id="sect-dzikir" class="tab-content">
+          <div class="tab-sub-nav">
+            <button class="sub-nav-btn active" data-subtab="dzikir-wirid">Wirid Setelah Sholat</button>
+            <button class="sub-nav-btn" data-subtab="dzikir-doa">Doa Setelah Sholat</button>
+          </div>
+
+          <!-- Subtab: Wirid -->
+          <div id="dzikir-wirid" class="subtab-content active">
+            <div class="dzikir-list" id="dzikir-wirid-container">
+              <!-- JS Dynamic -->
+            </div>
+          </div>
+
+          <!-- Subtab: Doa -->
+          <div id="dzikir-doa" class="subtab-content">
+            <div class="glass-card doa-card">
+              <div class="card-header highlight-green">
+                <i data-lucide="book-heart"></i>
+                <h3>Doa Setelah Sholat Fardhu</h3>
+              </div>
+              <div class="doa-text-area">
+                <p class="arabic-text text-center font-large" id="doa-fardhu-arab"></p>
+                <div class="divider"></div>
+                <h4 class="trans-label">Transliterasi:</h4>
+                <p class="latin-text" id="doa-fardhu-latin"></p>
+                <div class="divider"></div>
+                <h4 class="trans-label">Terjemahan:</h4>
+                <p class="translation-text" id="doa-fardhu-arti"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION: TASBIH DIGITAL -->
+        <section id="sect-tasbih" class="tab-content">
+          <div class="tasbih-container">
+            <div class="glass-card tasbih-display-card">
+              
+              <!-- Target Settings -->
+              <div class="tasbih-settings">
+                <div class="target-select-row">
+                  <label for="tasbih-target-select">Target Dzikir:</label>
+                  <select id="tasbih-target-select" aria-label="Pilih Target Tasbih">
+                    <option value="33">33 Kali (Standar)</option>
+                    <option value="100">100 Kali</option>
+                    <option value="unlimited">Tanpa Batas</option>
+                  </select>
+                </div>
+                <div class="sound-haptic-row">
+                  <button id="btn-sound-toggle" class="icon-btn text-btn active" title="Suara">
+                    <i data-lucide="volume-2"></i>
+                  </button>
+                  <button id="btn-vibrate-toggle" class="icon-btn text-btn active" title="Getar (Mobile)">
+                    <i data-lucide="smartphone"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Counter Display -->
+              <div class="counter-display">
+                <span class="counter-number" id="tasbih-counter">0</span>
+                <span class="counter-target" id="tasbih-target-label">/ 33</span>
+              </div>
+
+              <!-- Interactive Circle Button -->
+              <div class="tasbih-trigger-wrapper">
+                <button id="tasbih-btn" class="tasbih-circle-btn" aria-label="Ketuk untuk Menghitung">
+                  <span class="btn-ripple"></span>
+                  <span class="btn-center">TAP</span>
+                </button>
+              </div>
+
+              <!-- Controls -->
+              <div class="tasbih-controls">
+                <button id="tasbih-reset-btn" class="secondary-btn flex-btn">
+                  <i data-lucide="rotate-ccw"></i>
+                  <span>Reset</span>
+                </button>
+                <div class="auto-dzikir-box">
+                  <span class="label">Dzikir Aktif:</span>
+                  <span class="value" id="current-tasbih-dzikir-label">Subhanallah</span>
+                </div>
+              </div>
+
+              <!-- Quick Dzikir Selector -->
+              <div class="quick-dzikir-selector">
+                <h4>Pilih Dzikir:</h4>
+                <div class="badge-row">
+                  <button class="dzikir-badge active" data-dzikir="Subhanallah">Subhanallah</button>
+                  <button class="dzikir-badge" data-dzikir="Alhamdulillah">Alhamdulillah</button>
+                  <button class="dzikir-badge" data-dzikir="Allahu Akbar">Allahu Akbar</button>
+                  <button class="dzikir-badge" data-dzikir="Astaghfirullah">Astaghfirullah</button>
+                  <button class="dzikir-badge" data-dzikir="Laa ilaaha illallaah">Laa ilaaha illallaah</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
